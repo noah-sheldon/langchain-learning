@@ -1,0 +1,36 @@
+{
+  "chapter": "5.1",
+  "title": "Create embeddings and search an index",
+  "caption": "Documents and questions use embeddings to retrieve passages with original text and source metadata.",
+  "description": "Policy chunks are embedded and indexed. A question is embedded in the same vector space, then the store returns matching text and source metadata.",
+  "teaching_point": "Turn chunks into vectors, store their text and metadata, and retrieve by meaning.",
+  "nodes": [
+    "Policy chunks",
+    "Document embeddings",
+    "Vector store",
+    "Question embedding",
+    "Top passages"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "embed"
+    ],
+    [
+      1,
+      2,
+      "store"
+    ],
+    [
+      3,
+      2,
+      "similarity search"
+    ],
+    [
+      2,
+      4,
+      "text + metadata"
+    ]
+  ]
+}

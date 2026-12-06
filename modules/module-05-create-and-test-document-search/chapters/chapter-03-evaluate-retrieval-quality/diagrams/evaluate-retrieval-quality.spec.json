@@ -1,0 +1,36 @@
+{
+  "chapter": "5.3",
+  "title": "Evaluate retrieval quality",
+  "caption": "Use fixed expected source IDs to measure retrieval and make controlled changes.",
+  "description": "A fixed question and expected source ID are compared with the top three retrieved passages. Record a pass or miss, then change one retrieval setting and rerun.",
+  "teaching_point": "Compare returned source IDs with expected sources on a fixed question set.",
+  "nodes": [
+    "Question + expected ID",
+    "Top three",
+    "Compare IDs",
+    "Record pass or miss",
+    "Change one setting"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      ""
+    ],
+    [
+      2,
+      3,
+      ""
+    ],
+    [
+      3,
+      4,
+      "iterate"
+    ]
+  ]
+}

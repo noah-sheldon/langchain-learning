@@ -1,0 +1,36 @@
+{
+  "chapter": "7.3",
+  "title": "Add middleware and human approval",
+  "caption": "Persist the pending action and let a person approve or reject before execution.",
+  "description": "The agent proposes a tool call. A checkpointer stores the pending state, a person reviews the request, and the tool runs only after approval.",
+  "teaching_point": "Apply cross-cutting controls and pause sensitive tool calls for human review.",
+  "nodes": [
+    "Agent proposes tool call",
+    "Checkpoint + interrupt",
+    "Human reviews",
+    "Approve",
+    "Tool runs"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "action request"
+    ],
+    [
+      2,
+      3,
+      "decision"
+    ],
+    [
+      3,
+      4,
+      "approved only"
+    ]
+  ]
+}

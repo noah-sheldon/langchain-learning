@@ -1,0 +1,30 @@
+{
+  "chapter": "2.3",
+  "title": "Return structured output",
+  "caption": "Validate the shape of structured output, then validate its meaning in application code.",
+  "description": "Model output passes through schema validation and business-rule validation before being accepted or sent for human review.",
+  "teaching_point": "Ask for typed fields and validate business rules before other code uses the result.",
+  "nodes": [
+    "Model data",
+    "Schema validates shape",
+    "Rules validate meaning",
+    "Accept or review"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "fields and types"
+    ],
+    [
+      1,
+      2,
+      "valid structure"
+    ],
+    [
+      2,
+      3,
+      "allowed or denied"
+    ]
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "chapter": "8.1",
+  "title": "Create an evaluation set",
+  "caption": "Compare each system run with reviewed expectations and retain failures for improvement.",
+  "description": "An evaluation case pairs inputs with expected evidence, runs the system, reviews its output, and records a pass or a change to make.",
+  "teaching_point": "Write representative questions, expected evidence, and explicit failure cases.",
+  "nodes": [
+    "Inputs",
+    "Expected evidence",
+    "Run system",
+    "Review output",
+    "Keep or revise"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "case design"
+    ],
+    [
+      1,
+      2,
+      "criteria"
+    ],
+    [
+      0,
+      2,
+      ""
+    ],
+    [
+      2,
+      3,
+      ""
+    ],
+    [
+      3,
+      4,
+      "decision"
+    ]
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "chapter": "6.3",
+  "title": "Choose between fixed and agentic RAG",
+  "caption": "Compare fixed and agentic RAG on the same cases and keep the simpler design that passes.",
+  "description": "The same evaluation set runs against fixed RAG and agentic RAG. Compare quality, extra searches, latency, and cost before choosing a design.",
+  "teaching_point": "Use evaluation results to decide whether model-controlled search solves a real use case.",
+  "nodes": [
+    "Same test set",
+    "Fixed search every time",
+    "Agent chooses search",
+    "Compare quality + cost",
+    "Keep simpler passing path"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      0,
+      2,
+      ""
+    ],
+    [
+      1,
+      3,
+      ""
+    ],
+    [
+      2,
+      3,
+      ""
+    ],
+    [
+      3,
+      4,
+      "decision"
+    ]
+  ]
+}

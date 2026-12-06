@@ -1,0 +1,41 @@
+{
+  "chapter": "1.2",
+  "title": "Agent or workflow?",
+  "caption": "Use a fixed workflow when code can select the steps; use an agent for uncertain choices.",
+  "description": "A decision diagram compares a deterministic workflow with a model-controlled agent, then shows that permissions and side effects remain application-owned in both cases.",
+  "teaching_point": "Compare a fixed sequence with a model-controlled loop and place autonomy only where it helps.",
+  "nodes": [
+    "Describe task",
+    "Can code choose each step?",
+    "Fixed workflow",
+    "Agent for uncertainty",
+    "Code owns limits"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "yes"
+    ],
+    [
+      1,
+      3,
+      "no"
+    ],
+    [
+      2,
+      4,
+      ""
+    ],
+    [
+      3,
+      4,
+      ""
+    ]
+  ]
+}

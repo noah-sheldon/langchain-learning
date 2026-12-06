@@ -1,0 +1,30 @@
+{
+  "chapter": "2.1",
+  "title": "Connect a chat model",
+  "caption": "The application calls a common model interface; the configured provider returns a message.",
+  "description": "A request and response flow between the application, LangChain model interface, and model provider.",
+  "teaching_point": "Configure a provider, send messages, and separate model settings from application logic.",
+  "nodes": [
+    "Application",
+    "LangChain model interface",
+    "Provider API",
+    "Assistant message"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "messages"
+    ],
+    [
+      1,
+      2,
+      "request"
+    ],
+    [
+      2,
+      3,
+      "response"
+    ]
+  ]
+}

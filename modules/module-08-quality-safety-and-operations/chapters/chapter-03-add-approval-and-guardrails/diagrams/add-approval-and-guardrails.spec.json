@@ -1,0 +1,36 @@
+{
+  "chapter": "8.3",
+  "title": "Add approval and guardrails",
+  "caption": "Validate at the application boundary and require approval before sensitive actions.",
+  "description": "A request passes validation and uses the narrowest available tool. Sensitive actions pass through an approval gate, and the final result can be audited.",
+  "teaching_point": "Minimize tool permissions, validate inputs, and require review for consequential actions.",
+  "nodes": [
+    "User request",
+    "Validate",
+    "Read-only by default",
+    "Approval gate",
+    "Audited result"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "valid"
+    ],
+    [
+      2,
+      3,
+      "sensitive action"
+    ],
+    [
+      3,
+      4,
+      "approved"
+    ]
+  ]
+}

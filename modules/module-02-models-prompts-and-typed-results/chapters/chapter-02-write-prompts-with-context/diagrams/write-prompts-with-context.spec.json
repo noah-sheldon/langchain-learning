@@ -1,0 +1,36 @@
+{
+  "chapter": "2.2",
+  "title": "Write prompts with context",
+  "caption": "Keep system instructions, user requests, and retrieved evidence distinct in the model context.",
+  "description": "Three separate inputs enter a model context: system instructions, a user question, and retrieved evidence marked as untrusted data. The model produces a response.",
+  "teaching_point": "Separate stable instructions from user input and supporting evidence.",
+  "nodes": [
+    "System rules",
+    "User question",
+    "Retrieved evidence",
+    "Model context",
+    "Response"
+  ],
+  "edges": [
+    [
+      0,
+      3,
+      "instructions"
+    ],
+    [
+      1,
+      3,
+      "request"
+    ],
+    [
+      2,
+      3,
+      "untrusted data"
+    ],
+    [
+      3,
+      4,
+      ""
+    ]
+  ]
+}

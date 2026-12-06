@@ -1,0 +1,36 @@
+{
+  "chapter": "4.3",
+  "title": "Split documents into useful chunks",
+  "caption": "Chunks carry source metadata, and overlap preserves some context across boundaries.",
+  "description": "One long policy is split into two passages. Both retain the source ID, and a small overlap preserves boundary context.",
+  "teaching_point": "Choose chunk boundaries and overlap so passages keep context and source metadata.",
+  "nodes": [
+    "Full policy",
+    "Split boundaries",
+    "Chunk 1",
+    "Shared context",
+    "Chunk 2"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "text + metadata"
+    ],
+    [
+      2,
+      3,
+      "overlap"
+    ],
+    [
+      3,
+      4,
+      "text + metadata"
+    ]
+  ]
+}

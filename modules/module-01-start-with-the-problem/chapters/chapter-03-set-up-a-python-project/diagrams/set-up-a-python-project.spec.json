@@ -1,0 +1,36 @@
+{
+  "chapter": "1.3",
+  "title": "Set up a Python project",
+  "caption": "uv turns declared dependencies into a repeatable environment and runs the app inside it.",
+  "description": "A project setup flow from pyproject.toml through resolution and uv.lock to uv sync and uv run, with credentials loaded separately from a local environment file.",
+  "teaching_point": "Create a reproducible Python project with dependencies in pyproject.toml and secrets outside source control.",
+  "nodes": [
+    "pyproject.toml",
+    "uv resolves",
+    "uv.lock",
+    "uv sync",
+    "uv run app"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "declares"
+    ],
+    [
+      1,
+      2,
+      "locks"
+    ],
+    [
+      2,
+      3,
+      "recreates"
+    ],
+    [
+      3,
+      4,
+      "runs"
+    ]
+  ]
+}

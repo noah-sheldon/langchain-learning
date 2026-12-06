@@ -1,0 +1,36 @@
+{
+  "chapter": "3.1",
+  "title": "Design a good tool",
+  "caption": "The application validates inputs and permissions before running a narrow read-only tool.",
+  "description": "A model tool request flows through input validation and a permission check before an approved read-only search returns limited evidence.",
+  "teaching_point": "Use a narrow purpose, clear description, validated inputs, and limited outputs.",
+  "nodes": [
+    "Model request",
+    "Validate input",
+    "Check permission",
+    "Read-only search",
+    "Limited result"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "typed arguments"
+    ],
+    [
+      1,
+      2,
+      "valid"
+    ],
+    [
+      2,
+      3,
+      "allowed"
+    ],
+    [
+      3,
+      4,
+      "evidence only"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "chapter": "5.2",
+  "title": "Inspect retrieved passages",
+  "caption": "Check source evidence in the retrieved passages before evaluating the answer.",
+  "description": "A test question retrieves ranked passages. The expected source ID is checked first; missing evidence sends debugging back to the pipeline, while present evidence moves to answer review.",
+  "teaching_point": "Read the passages that search actually returned and trace missing evidence to the right stage.",
+  "nodes": [
+    "Test question",
+    "Top passages",
+    "Expected source?",
+    "Inspect ingestion",
+    "Then test answer"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "search"
+    ],
+    [
+      1,
+      2,
+      "compare IDs"
+    ],
+    [
+      2,
+      3,
+      "no"
+    ],
+    [
+      2,
+      4,
+      "yes"
+    ]
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "chapter": "3.2",
+  "title": "Build an agent with create_agent",
+  "caption": "The agent alternates between model decisions and application-owned tool execution.",
+  "description": "The LangChain agent receives messages and tools, calls the model, executes requested tools, adds results to state, and returns a final answer when the model stops requesting tools.",
+  "teaching_point": "Assemble a model, tools, and instructions into a tool-using agent.",
+  "nodes": [
+    "Messages + tools",
+    "Model",
+    "Tool executes",
+    "Result joins state",
+    "Final answer"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "tool call"
+    ],
+    [
+      2,
+      3,
+      "tool result"
+    ],
+    [
+      3,
+      1,
+      "next model turn"
+    ],
+    [
+      1,
+      4,
+      "no tool call"
+    ]
+  ]
+}

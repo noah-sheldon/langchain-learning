@@ -1,0 +1,36 @@
+{
+  "chapter": "8.2",
+  "title": "Trace an agent run",
+  "caption": "A trace connects one request to its model calls, tools, outputs, latency, and errors.",
+  "description": "Nested spans show a request, model call, tool call, tool result, and answer so an engineer can inspect latency and failure location.",
+  "teaching_point": "Inspect model calls, tool inputs, outputs, latency, and errors across one run.",
+  "nodes": [
+    "Request span",
+    "Model span",
+    "Tool span",
+    "Final answer",
+    "Review latency + error"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "tool call"
+    ],
+    [
+      2,
+      3,
+      "result"
+    ],
+    [
+      3,
+      4,
+      "inspect"
+    ]
+  ]
+}

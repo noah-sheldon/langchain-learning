@@ -1,0 +1,41 @@
+{
+  "chapter": "6.2",
+  "title": "Check answers against their evidence",
+  "caption": "Evaluate retrieval and answer grounding as separate stages.",
+  "description": "The evaluation checks evidence retrieval first, then claim support. It distinguishes retrieval misses from unsupported answers and successful grounded responses.",
+  "teaching_point": "Test citations, unsupported questions, and conflicting passages separately from retrieval.",
+  "nodes": [
+    "Question",
+    "Evidence retrieved?",
+    "Answer supported?",
+    "Classify failure",
+    "Record result"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "yes"
+    ],
+    [
+      1,
+      3,
+      "no"
+    ],
+    [
+      2,
+      4,
+      "supported"
+    ],
+    [
+      2,
+      3,
+      "unsupported"
+    ]
+  ]
+}

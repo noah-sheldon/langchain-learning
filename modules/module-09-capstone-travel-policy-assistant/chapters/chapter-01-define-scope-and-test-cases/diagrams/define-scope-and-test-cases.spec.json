@@ -1,0 +1,36 @@
+{
+  "chapter": "9.1",
+  "title": "Define scope and test cases",
+  "caption": "A behavior contract connects user needs and allowed sources to measurable acceptance cases.",
+  "description": "User needs and approved sources define a behavior contract, which becomes concrete evaluation cases and an acceptance decision.",
+  "teaching_point": "Write the assistant's job, allowed sources, refusal conditions, and measurable success criteria.",
+  "nodes": [
+    "User need",
+    "Allowed sources",
+    "Behavior contract",
+    "Evaluation cases",
+    "Acceptance decision"
+  ],
+  "edges": [
+    [
+      0,
+      2,
+      "define"
+    ],
+    [
+      1,
+      2,
+      "limit"
+    ],
+    [
+      2,
+      3,
+      "measure"
+    ],
+    [
+      3,
+      4,
+      "review"
+    ]
+  ]
+}

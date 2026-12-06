@@ -1,0 +1,41 @@
+{
+  "chapter": "3.3",
+  "title": "Bound calls and handle errors",
+  "caption": "Validate requests, bound attempts, and stop with a useful failure when limits are reached.",
+  "description": "A request is validated and checked against call and time limits. It runs or retries while permitted, then stops safely on invalid input or exhausted attempts.",
+  "teaching_point": "Set execution limits, retry temporary failures carefully, and return safe errors.",
+  "nodes": [
+    "Request",
+    "Validate",
+    "Within limits?",
+    "Run or retry",
+    "Safe stop"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "valid"
+    ],
+    [
+      2,
+      3,
+      "yes"
+    ],
+    [
+      2,
+      4,
+      "no"
+    ],
+    [
+      3,
+      4,
+      "retry exhausted"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "chapter": "4.2",
+  "title": "Load policy files into Documents",
+  "caption": "Load each policy, create a Document, and fail clearly when no source was read.",
+  "description": "Markdown policy files are read as UTF-8, converted into Documents with metadata, checked for empty input, and listed as loaded sources.",
+  "teaching_point": "Read local Markdown files and preserve each file's name as source metadata.",
+  "nodes": [
+    "Policy folder",
+    "Read UTF-8",
+    "Create Document",
+    "Check empty input",
+    "Loaded sources"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "files"
+    ],
+    [
+      1,
+      2,
+      "text"
+    ],
+    [
+      2,
+      3,
+      ""
+    ],
+    [
+      3,
+      4,
+      "non-empty"
+    ]
+  ]
+}

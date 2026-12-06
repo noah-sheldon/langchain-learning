@@ -1,0 +1,36 @@
+{
+  "chapter": "7.1",
+  "title": "Keep short-term conversation state",
+  "caption": "A thread ID selects checkpointed state so a later call can continue the conversation.",
+  "description": "The first message creates checkpointed state for a thread. A later message with the same thread ID resumes that state; a different ID starts a separate conversation.",
+  "teaching_point": "Use a thread ID and checkpointer to continue a conversation across separate calls.",
+  "nodes": [
+    "Message 1",
+    "Thread ID",
+    "Checkpointed state",
+    "Message 2",
+    "Resume same thread"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "select state"
+    ],
+    [
+      3,
+      1,
+      "same ID"
+    ],
+    [
+      2,
+      4,
+      "load state"
+    ]
+  ]
+}

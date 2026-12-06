@@ -1,0 +1,36 @@
+{
+  "chapter": "9.3",
+  "title": "Review failures and prepare for deployment",
+  "caption": "Use evaluation results and known failures to decide what must change before deployment.",
+  "description": "The local prototype is evaluated, failures are inspected, production gaps are prioritized, and a concrete next engineering step is selected.",
+  "teaching_point": "Use evaluations and traces to review the prototype and list the work still required before production.",
+  "nodes": [
+    "Local prototype",
+    "Evaluation results",
+    "Known failures",
+    "Production gaps",
+    "Next engineering step"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "measure"
+    ],
+    [
+      1,
+      2,
+      "inspect"
+    ],
+    [
+      2,
+      3,
+      "prioritize"
+    ],
+    [
+      3,
+      4,
+      "plan"
+    ]
+  ]
+}

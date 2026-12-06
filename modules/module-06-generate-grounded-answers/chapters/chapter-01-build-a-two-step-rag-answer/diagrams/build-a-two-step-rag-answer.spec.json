@@ -1,0 +1,41 @@
+{
+  "chapter": "6.1",
+  "title": "Build a two-step RAG answer",
+  "caption": "A fixed RAG path retrieves first, then generates from the question and evidence.",
+  "description": "The application retrieves policy passages, combines the question with source-labeled evidence, asks the model to answer, and returns a cited answer or a no-evidence response.",
+  "teaching_point": "Retrieve passages in regular code, then send the question and evidence to the model.",
+  "nodes": [
+    "Question",
+    "Retrieve passages",
+    "Build evidence prompt",
+    "Model generates",
+    "Cited answer"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "text + source IDs"
+    ],
+    [
+      0,
+      2,
+      "question"
+    ],
+    [
+      2,
+      3,
+      ""
+    ],
+    [
+      3,
+      4,
+      ""
+    ]
+  ]
+}

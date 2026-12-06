@@ -1,0 +1,41 @@
+{
+  "chapter": "4.1",
+  "title": "Represent documents and metadata",
+  "caption": "Keep passage text and source identity together throughout retrieval and citation.",
+  "description": "A Markdown source produces document text and source metadata, which travel together through retrieval so the answer can cite the correct source.",
+  "teaching_point": "Pair text with source IDs and titles so later results can be traced and cited.",
+  "nodes": [
+    "Markdown source",
+    "Document text",
+    "Source metadata",
+    "Retrieval result",
+    "Citation"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "read"
+    ],
+    [
+      0,
+      2,
+      "filename + title"
+    ],
+    [
+      1,
+      3,
+      "content"
+    ],
+    [
+      2,
+      3,
+      "identity"
+    ],
+    [
+      3,
+      4,
+      "source ID"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "chapter": "1.1",
+  "title": "What an agent does",
+  "caption": "The model proposes a tool call; application code runs it and returns the result.",
+  "description": "A left-to-right flow from a user question through a model decision and application-owned tool execution to evidence, then a final answer or another model turn.",
+  "teaching_point": "Trace how a model chooses and calls a tool, then decides what to do next.",
+  "nodes": [
+    "Question",
+    "Model chooses",
+    "App runs tool",
+    "Evidence returns",
+    "Answer or continue"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "input"
+    ],
+    [
+      1,
+      2,
+      "tool call"
+    ],
+    [
+      2,
+      3,
+      "result"
+    ],
+    [
+      3,
+      4,
+      "next step"
+    ]
+  ]
+}

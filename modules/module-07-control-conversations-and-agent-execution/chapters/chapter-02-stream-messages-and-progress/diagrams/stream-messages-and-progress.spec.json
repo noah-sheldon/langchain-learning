@@ -1,0 +1,36 @@
+{
+  "chapter": "7.2",
+  "title": "Stream messages and progress",
+  "caption": "Stream model tokens and agent state updates as different kinds of progress.",
+  "description": "A request produces model tokens and tool state updates before it completes or fails. These event types should be presented as different UI states.",
+  "teaching_point": "Return useful updates while the agent works and distinguish model output from tool updates.",
+  "nodes": [
+    "Agent starts",
+    "Model tokens",
+    "Tool update",
+    "More tokens",
+    "Complete or failed"
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      ""
+    ],
+    [
+      1,
+      2,
+      "state event"
+    ],
+    [
+      2,
+      3,
+      "result"
+    ],
+    [
+      3,
+      4,
+      "end state"
+    ]
+  ]
+}
