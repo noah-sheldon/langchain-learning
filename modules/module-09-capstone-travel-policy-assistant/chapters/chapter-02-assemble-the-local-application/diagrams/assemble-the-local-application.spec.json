@@ -1,36 +1,36 @@
 {
   "chapter": "9.2",
   "title": "Assemble the local application",
-  "caption": "The CLI connects document loading, retrieval, fixed RAG or an agent, and a cited response.",
-  "description": "A CLI request flows through policy loading and chunking, retrieves evidence, selects fixed RAG or the agent, and returns an answer with a source ID.",
-  "teaching_point": "Connect file loading, retrieval, grounded generation, a read-only tool, and the agent.",
+  "caption": "A small browser client displays LangChain progress, evidence-backed answers, and human review.",
+  "description": "A browser question enters a Python application and LangChain agent, which may call a read-only policy search tool. The app streams progress and answer text back to the browser, and a separate simulated action pauses for human review.",
+  "teaching_point": "Connect file loading, retrieval, grounded generation, a read-only tool, the agent, and a small teaching UI.",
   "nodes": [
-    "CLI",
-    "Load + split",
-    "Retrieve",
-    "RAG or agent",
-    "Cited response"
+    "Browser question",
+    "Python app",
+    "LangChain agent",
+    "Policy search",
+    "Streamed answer + review"
   ],
   "edges": [
     [
       0,
       1,
-      "command"
+      "HTTP request"
     ],
     [
       1,
       2,
-      "chunks"
+      "thread state"
     ],
     [
       2,
       3,
-      "evidence"
+      "tool call"
     ],
     [
       3,
       4,
-      "answer"
+      "events + evidence"
     ]
   ]
 }

@@ -15,8 +15,8 @@ def simulate_expense_claim(amount: float, reason: str) -> str:
     return f"SIMULATED claim recorded: {amount:.2f} for {reason}. No external action was taken."
 
 
-def run_approval_demo(approve: bool) -> str:
-    agent = create_agent(
+def build_approval_agent(*, checkpointer: InMemorySaver | None = None):
+    return create_agent(
         model=chat_model(),
         tools=[simulate_expense_claim],
         system_prompt=(
@@ -30,8 +30,12 @@ def run_approval_demo(approve: bool) -> str:
                 description_prefix="Review simulated claim before the demo tool runs",
             ),
         ],
-        checkpointer=InMemorySaver(),
+        checkpointer=checkpointer if checkpointer is not None else InMemorySaver(),
     )
+
+
+def run_approval_demo(approve: bool) -> str:
+    agent = build_approval_agent(checkpointer=InMemorySaver())
     config = {"configurable": {"thread_id": "course-approval-demo"}}
     pending = agent.invoke(
         {"messages": [{"role": "user", "content": "Submit a simulated claim for 24.50 for a taxi."}]},

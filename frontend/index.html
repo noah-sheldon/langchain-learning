@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f5f2" />
+    <title>Travel Policy Assistant | LangChain Course</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Travel Policy Assistant home">
+          <span class="mark" aria-hidden="true">T</span>
+          <span>Fieldnotes <span class="wordmark-muted">/ LangChain course</span></span>
+        </a>
+        <span class="local-badge"><span></span> Local demo</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A small agent, made visible</p>
+        <h1 id="page-title">Ask the travel policy.</h1>
+        <p class="intro-copy">Watch LangChain search fictional policy files, stream an answer, and pause before a simulated action.</p>
+      </section>
+
+      <section class="workspace" aria-label="Travel policy assistant">
+        <div class="conversation-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Policy assistant</h2>
+              <p>Answers come from the three sample policies in this repository.</p>
+            </div>
+            <button class="quiet-button" id="new-thread" type="button">New conversation</button>
+          </div>
+
+          <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text">
+            <article class="message assistant-message">
+              <span class="message-label">Assistant</span>
+              <p>Ask about overnight travel, local transport, or meal expenses. I will show when I search the policy files.</p>
+            </article>
+          </div>
+
+          <form id="chat-form" class="composer">
+            <label for="question">Your question</label>
+            <div class="composer-row">
+              <input id="question" name="question" maxlength="500" placeholder="Can I take a train for an overnight trip?" autocomplete="off" required />
+              <button class="primary-button" id="send-button" type="submit">Ask</button>
+            </div>
+            <div class="composer-foot">
+              <span>Up to 500 characters</span>
+              <span id="thread-label"></span>
+            </div>
+          </form>
+          <p class="error-banner" id="error-banner" role="alert" hidden></p>
+        </div>
+
+        <aside class="lesson-rail" aria-label="What this demo shows">
+          <div class="rail-heading">
+            <span class="rail-icon" aria-hidden="true">↳</span>
+            <div><h2>Follow the run</h2><p>Each label comes from an agent step.</p></div>
+          </div>
+          <ol class="run-steps" id="run-steps">
+            <li data-step="question"><span class="step-dot"></span><span>Your question</span></li>
+            <li data-step="search"><span class="step-dot"></span><span>Policy search</span></li>
+            <li data-step="answer"><span class="step-dot"></span><span>Grounded answer</span></li>
+          </ol>
+          <div class="source-note">
+            <span class="source-mark" aria-hidden="true">i</span>
+            <p>Look for source IDs in the answer. If the sample policies do not contain the answer, the assistant should say so.</p>
+          </div>
+          <div class="approval-demo">
+            <p class="eyebrow">Human review</p>
+            <h3>Pause before an action</h3>
+            <p>Ask the agent to prepare a simulated taxi claim. The tool cannot contact a real expense system.</p>
+            <button class="secondary-button" id="start-approval" type="button">Try approval step</button>
+            <div class="approval-card" id="approval-card" hidden>
+              <p class="approval-status" id="approval-status">Review this proposed action.</p>
+              <pre id="approval-details"></pre>
+              <div class="approval-actions">
+                <button class="approve-button" id="approve-action" type="button">Approve</button>
+                <button class="reject-button" id="reject-action" type="button">Reject</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <p>Teaching app only. It uses fictional policies, an in-memory index, and an in-memory checkpointer.</p>
+        <p>Model and embedding requests may incur provider charges.</p>
+      </footer>
+    </main>
+  </body>
+</html>

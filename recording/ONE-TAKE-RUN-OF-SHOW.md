@@ -35,9 +35,12 @@ uv run travel-policy stream "Can I take a train for an overnight trip?"
 uv run travel-policy conversation-demo
 uv run travel-policy approval-demo
 uv run travel-policy guardrail-demo
+uv run travel-policy-web
 ```
 
-Local document inspection and guardrail demonstrations do not call a provider. Search/evaluation use embeddings. Model, streaming, conversation, and approval commands call the chat model. Make that clear before running them. Calls may incur charges.
+For the browser capstone, open `http://127.0.0.1:8000` after starting `travel-policy-web`.
+
+Local document inspection and guardrail demonstrations do not call a provider. Search/evaluation use embeddings. Model, streaming, conversation, and approval commands call the chat model. Make that clear before running them. Calls may incur charges. Keep the browser open for the final capstone and show streamed progress, a source-backed answer, a new thread, and a rejected simulated action.
 
 ## Closing
 

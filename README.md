@@ -10,7 +10,8 @@ The course builds one local travel-policy assistant, from a first model call to 
 2. Clone this repository and run `uv sync --locked`.
 3. Copy `.env.example` to `.env` and add your OpenAI API key. Never commit `.env`.
 4. Run `uv run travel-policy --help`.
-5. Open `recording/ONE-TAKE-RUN-OF-SHOW.md` before recording.
+5. Run `uv run travel-policy-web` and open `http://127.0.0.1:8000` to use the capstone UI.
+6. Open `recording/ONE-TAKE-RUN-OF-SHOW.md` before recording.
 
 The code uses Python, `pyproject.toml`, and `uv`. The lockfile records the exact resolved package versions. Set `OPENAI_MODEL` and `OPENAI_EMBEDDING_MODEL` in `.env` if you want to use different currently supported models.
 
@@ -40,6 +41,8 @@ uv run travel-policy evaluate
 ```
 
 Document inspection and the guardrail demo run locally. Search and retrieval evaluation call the embedding provider. Classification, RAG, agent, streaming, conversation, and approval demos call the chat model. Provider calls may incur API charges. Only use the fictional sample policies in this repository when enabling tracing.
+
+The capstone also includes a small browser frontend. It shows streamed answer text, agent progress, citations, conversation thread reset, and a simulated approval interrupt. It is a teaching interface, not a production app. The browser frontend sends chat and approval requests to the local FastAPI server; its in-memory checkpointers reset when the server stops.
 
 ## How the lesson folders work
 

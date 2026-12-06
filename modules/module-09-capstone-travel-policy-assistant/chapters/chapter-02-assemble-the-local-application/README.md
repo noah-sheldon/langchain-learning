@@ -2,22 +2,22 @@
 
 ## Goal
 
-Connect file loading, retrieval, grounded generation, a read-only tool, and the agent.
+Connect file loading, retrieval, grounded generation, a read-only tool, the agent, and a small teaching UI.
 
 ## Recording beats
 
 **Open with:** The final application is the same components you built and inspected one at a time.
 
-1. **Explain the idea.** The CLI is the entry point, not the reasoning engine.
-2. **Build the mental model.** Document loading, retrieval, generation, and agent execution are separate modules.
-3. **State the boundary.** A local in-memory index keeps the demo simple but rebuilds on every command.
-4. **Show it.** Run the four CLI paths: help, search, fixed RAG, and agent. Point each command to its module.
+1. **Explain the idea.** The browser is a thin client; the Python application still owns the model, tools, retrieval, and approval rules.
+2. **Build the mental model.** The UI displays streamed answer text separately from agent progress events.
+3. **State the boundary.** The same local in-memory index and checkpointer keep this teaching version simple; they are not durable.
+4. **Show it.** Start the browser UI and ask a policy question. Show the search status, streamed answer, source IDs, and a new conversation. Then try the simulated approval card and reject the proposed claim.
 
 ## On-screen code
 
-The complete app is in `src/travel_policy/`; policies are in `data/policies/`.
+The backend is in `src/travel_policy/` and `src/travel_policy/web.py`; the small interface is in `frontend/`; policies are in `data/policies/`.
 
-Run `uv run travel-policy --help`, `search`, `rag`, `agent`, and `evaluate` with the appropriate `.env` setup.
+Run `uv run travel-policy-web`, open `http://127.0.0.1:8000`, then ask a question and try the approval example. Keep `.env` and the server terminal out of the recording frame.
 
 Keep the explanation tied to one travel-policy question. Pause after the command so the viewer can read the output. Do not show API keys or real business data.
 
@@ -25,15 +25,15 @@ Keep the explanation tied to one travel-policy question. Pause after the command
 
 Open [`assemble-the-local-application.excalidraw`](diagrams/assemble-the-local-application.excalidraw) in Excalidraw. The board is an editable starting point. Redraw the arrows while explaining the data or control flow, then add a concrete policy example.
 
-**Board caption:** The CLI connects document loading, retrieval, fixed RAG or an agent, and a cited response.
+**Board caption:** A small browser client displays LangChain progress, evidence-backed answers, and human review.
 
-**Accessible description:** A CLI request flows through policy loading and chunking, retrieves evidence, selects fixed RAG or the agent, and returns an answer with a source ID.
+**Accessible description:** A browser question enters a Python application and LangChain agent, which may call a read-only policy search tool. The app streams progress and answer text back to the browser, and a separate simulated action pauses for human review.
 
 ## Practice
 
-Run one complete policy question and trace it from CLI input to evidence and answer.
+Trace one browser question through the HTTP endpoint, LangChain stream, policy tool, retrieved evidence, and answer shown in the page.
 
-**Success check:** The answer includes a source ID or an explicit no-evidence response; no write action is available.
+**Success check:** The viewer can distinguish progress from answer text and can see the simulated tool pause until approval or rejection.
 
 ## Close and transition
 

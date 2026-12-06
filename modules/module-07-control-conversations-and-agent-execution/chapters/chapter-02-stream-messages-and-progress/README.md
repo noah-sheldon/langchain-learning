@@ -11,13 +11,13 @@ Return useful updates while the agent works and distinguish model output from to
 1. **Explain the idea.** Token streaming emits partial model output.
 2. **Build the mental model.** Agent update streaming can show state changes such as tool calls and tool results.
 3. **State the boundary.** A user interface should label progress clearly and handle errors and cancellation.
-4. **Show it.** Show a text stream and an `updates` stream for the same request; identify a model token and a tool update.
+4. **Show it.** Run the local web UI. Identify a streamed model token, the policy-search progress update, and the completed answer.
 
 ## On-screen code
 
-`src/travel_policy/streaming.py` contains the update and token streaming walkthrough.
+`src/travel_policy/web.py` sends LangChain `messages` and `updates` events to the small browser UI in `frontend/`.
 
-Run `uv run travel-policy stream 'Can I take a train for an overnight trip?'`.
+Run `uv run travel-policy-web`, open `http://127.0.0.1:8000`, and ask `Can I take a train for an overnight trip?`.
 
 Keep the explanation tied to one travel-policy question. Pause after the command so the viewer can read the output. Do not show API keys or real business data.
 
